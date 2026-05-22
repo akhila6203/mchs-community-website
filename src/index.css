@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: Inter, system-ui, sans-serif;
+  background:#f8f1eb;
+  overflow-x:hidden;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+::-webkit-scrollbar{
+  width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#c89b6d;
+  border-radius:10px;
+}
+
+@keyframes heroUp {
+
+  from {
+    opacity: 0;
+    transform: translateY(120px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+/* INITIAL STATE */
+
+.heroTitle,
+.heroPara {
+
+  opacity: 0;
+  transform: translateY(120px);
+
+}
+
+/* H1 ANIMATION */
+
+.swiper-slide-active .heroTitle {
+
+  animation: heroUp 1s ease forwards;
+
+}
+
+/* P TAG ANIMATION */
+
+.swiper-slide-active .heroPara {
+
+  animation: heroUp 1.4s ease forwards;
+
+}
+
+.heroSwiper .swiper-pagination {
+  bottom: 30px !important;
+}
+
+.heroSwiper .swiper-pagination-bullet {
+  width: 40px;
+  height: 4px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.4);
+  opacity: 1;
+}
+
+.heroSwiper .swiper-pagination-bullet-active {
+  background: #d4a537;
+}
